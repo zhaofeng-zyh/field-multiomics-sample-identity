@@ -1,0 +1,3 @@
+sample	claimed_unit	cluster	unit_main_cluster	call_rate	max_shared_sites	best_match	best_unit	best_conc	second_match	second_conc	margin	verdict
+unit1_r3	unit2	1	2	0.990	3000	unit1_r1	unit1	0.9843	unit1_r2	0.9823	0.0020	SWAP
+unit2_r3	unit1	2	1	0.990	3000	unit2_r2	unit2	0.9840	unit2_r1	0.9830	0.0010	SWAP

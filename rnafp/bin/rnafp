@@ -1,0 +1,153 @@
+#!/usr/bin/env bash
+# ============================================================================
+# rnafp — verify sample identity in field multi-omics from the genotype fingerprint carried by RNA-seq
+#
+# Why: field multi-omics assumes that sample labels are correct. Samples can be mislabelled at
+# collection, transport, library preparation or delivery, and routine QC (mapping rate / depth /
+# PCA outliers) cannot see it. RNA-seq carries the donor genotype, so identity can be checked at
+# essentially zero marginal cost.
+#
+# Three steps:
+#   panel  build the SNP site panel (two modes, see below)
+#   geno   JOINT genotype calling of all samples on the fixed panel
+#   check  pairwise concordance -> identity check -> conflict report
+#
+# panel modes:
+#   --from-vcf   with a WGS/resequencing VCF: take high-quality exonic polymorphic sites (best resolution)
+#   --denovo     works WITHOUT any DNA data: discover polymorphic sites from the RNA BAMs themselves.
+#                Most field studies have no matched WGS; this mode is what makes the tool general.
+#
+# Dependencies: bcftools >= 1.15, samtools, python3. Nothing else.
+# Author: Feng Zhao / tea multi-omics project. Licence: MIT.
+# ============================================================================
+set -euo pipefail
+export LC_ALL=C
+VERSION="0.1.1"
+
+die(){ echo "[rnafp] error: $*" >&2; exit 1; }
+log(){ echo "[rnafp $(date '+%F %T')] $*" >&2; }
+need(){ command -v "$1" >/dev/null 2>&1 || die "missing dependency $1"; }
+
+usage(){ cat >&2 <<'U'
+rnafp <subcommand> [options]
+
+  panel   build the SNP site panel
+     --out DIR            output directory (required)
+     --ref FASTA          reference genome (required)
+     --bams FILE          list of BAM paths, one per line (required for --denovo)
+     --from-vcf VCF       take sites from an existing VCF (alternative to --denovo)
+     --regions BED        restrict to regions (an exon BED is strongly advised; RNA covers exons only)
+     --target N           target number of sites (default 20000)
+     --min-dp N           minimum total site depth (default 15 in vcf mode / 10 in denovo mode)
+     --threads N          parallel jobs (default 4)
+
+  geno    joint calling on the fixed panel
+     --out DIR --ref FASTA --bams FILE --panel DIR
+     --min-gt-dp N        minimum per-sample genotype depth; below it the call is set missing (default 6; never imputed as 0/0)
+     --max-missing F      maximum site missingness (default 0.3)
+     --threads N
+
+  check   concordance and identity check
+     --out DIR --meta CSV --id-col COLUMN --unit-col COLUMN
+     --min-sites N        minimum shared sites required for a call (default 1000)
+     --cluster-th F       same-individual concordance threshold (default 0.88)
+
+  version
+U
+}
+
+# ---------------------------------------------------------------- panel
+cmd_panel(){
+  local OUT="" REF="" BAMS="" FROMVCF="" REGIONS="" TARGET=20000 MINDP="" THREADS=4
+  while [ $# -gt 0 ]; do case "$1" in
+    --out) OUT=$2; shift 2;; --ref) REF=$2; shift 2;; --bams) BAMS=$2; shift 2;;
+    --from-vcf) FROMVCF=$2; shift 2;; --regions) REGIONS=$2; shift 2;;
+    --target) TARGET=$2; shift 2;; --min-dp) MINDP=$2; shift 2;;
+    --threads) THREADS=$2; shift 2;; *) die "unknown option $1";; esac; done
+  [ -n "$OUT" ] && [ -n "$REF" ] || die "panel requires --out and --ref"
+  local P="$OUT/panel"; mkdir -p "$P"
+  local RGN=(); [ -n "$REGIONS" ] && RGN=(-T "$REGIONS")
+
+  if [ -n "$FROMVCF" ]; then
+    MINDP="${MINDP:-15}"
+    log "panel mode: --from-vcf ($FROMVCF, min-dp=$MINDP)"
+    bcftools view "${RGN[@]}" -m2 -M2 -v snps \
+      -i "QUAL>=100 && F_MISSING==0 && AC>0 && AC<AN && INFO/DP>=${MINDP}" \
+      "$FROMVCF" -Oz -o "$P/candidates.vcf.gz" 2>"$P/_panel.err"
+  else
+    [ -n "$BAMS" ] || die "--denovo mode requires --bams"
+    MINDP="${MINDP:-10}"
+    log "panel mode: --denovo (discovering polymorphic sites from $(wc -l < "$BAMS") BAMs, min-dp=$MINDP)"
+    # discover sites from the RNA itself: any site polymorphic in this sample set can separate individuals
+    bcftools mpileup -f "$REF" "${RGN[@]}" -b "$BAMS" -q 20 -Q 20 -d 250 -a FORMAT/DP -Ou 2>"$P/_mp.err" \
+      | bcftools call -mv -Ou 2>"$P/_call.err" \
+      | bcftools view -m2 -M2 -v snps \
+          -i "QUAL>=100 && AC>0 && AC<AN && INFO/DP>=${MINDP}" \
+          -Oz -o "$P/candidates.vcf.gz" 2>>"$P/_panel.err"
+  fi
+  local NC; NC=$(bcftools view -H "$P/candidates.vcf.gz" | wc -l)
+  log "candidate sites: $NC"
+  [ "$NC" -gt 100 ] || die "too few candidate sites ($NC); check --regions or relax --min-dp"
+
+  # thin evenly to the target number (keep genome-wide spread; avoid concentration in a few highly expressed genes)
+  bcftools query -f '%CHROM\t%POS\t%REF,%ALT\n' "$P/candidates.vcf.gz" > "$P/_all_alleles.tsv"
+  local N; N=$(wc -l < "$P/_all_alleles.tsv")
+  if [ "$N" -gt "$TARGET" ]; then
+    awk -v n="$N" -v t="$TARGET" 'NR % int(n/t+1) == 0' "$P/_all_alleles.tsv" > "$P/panel_alleles.tsv"
+  else cp "$P/_all_alleles.tsv" "$P/panel_alleles.tsv"; fi
+  bgzip -f "$P/panel_alleles.tsv"; tabix -s1 -b2 -e2 -f "$P/panel_alleles.tsv.gz"
+  log "final panel: $(zcat "$P/panel_alleles.tsv.gz" | wc -l) sites -> $P/panel_alleles.tsv.gz"
+}
+
+# ---------------------------------------------------------------- geno
+cmd_geno(){
+  local OUT="" REF="" BAMS="" PANELD="" MINGTDP=6 MAXMISS=0.3 THREADS=4
+  while [ $# -gt 0 ]; do case "$1" in
+    --out) OUT=$2; shift 2;; --ref) REF=$2; shift 2;; --bams) BAMS=$2; shift 2;;
+    --panel) PANELD=$2; shift 2;; --min-gt-dp) MINGTDP=$2; shift 2;;
+    --max-missing) MAXMISS=$2; shift 2;; --threads) THREADS=$2; shift 2;; *) die "unknown option $1";; esac; done
+  [ -n "$OUT" ] && [ -n "$REF" ] && [ -n "$BAMS" ] || die "geno requires --out --ref --bams"
+  PANELD="${PANELD:-$OUT}"
+  local PANEL="$PANELD/panel/panel_alleles.tsv.gz"
+  [ -s "$PANEL" ] || die "panel not found: $PANEL (run rnafp panel first)"
+  local G="$OUT/geno"; mkdir -p "$G/chrom"
+
+  zcat "$PANEL" | cut -f1 | uniq > "$G/chroms.txt"
+  log "joint calling: $(wc -l < "$BAMS") samples x $(zcat "$PANEL"|wc -l) sites, per chromosome -P$THREADS"
+  # key: -C alleles + -T panel -> all samples share fixed REF/ALT, so batches cannot discover alleles separately and become incomparable
+  export REF PANEL G BAMS
+  call_one(){
+    local c="$1"; local out="$G/chrom/${c}.vcf.gz"
+    [ -s "$out" ] && bcftools index -n "$out" >/dev/null 2>&1 && { echo "[skip] $c"; return 0; }
+    bcftools mpileup -f "$REF" -T "$PANEL" -r "$c" -b "$BAMS" -a FORMAT/AD,FORMAT/DP -q 20 -Q 20 -d 250 -Ou 2>"$G/chrom/${c}.mp.err" \
+      | bcftools call -m -C alleles -T "$PANEL" -Oz -o "$out" 2>"$G/chrom/${c}.call.err"
+    bcftools index -f "$out"
+  }
+  export -f call_one
+  xargs -P "$THREADS" -I{} bash -c 'call_one "$@"' _ {} < "$G/chroms.txt"
+  while read -r c; do [ -s "$G/chrom/${c}.vcf.gz" ] || die "missing per-chromosome output $c"; done < "$G/chroms.txt"
+
+  ls "$G"/chrom/*.vcf.gz | sort -V > "$G/vcflist.txt"
+  bcftools concat -f "$G/vcflist.txt" -Oz -o "$G/raw.vcf.gz"; bcftools index -f "$G/raw.vcf.gz"
+  # low-depth genotypes set to missing -- never merged as 0/0 (the easiest way to manufacture false concordance)
+  bcftools filter -e "FMT/DP<${MINGTDP}" -S . "$G/raw.vcf.gz" -Oz -o "$G/dp.vcf.gz"; bcftools index -f "$G/dp.vcf.gz"
+  bcftools view -m2 -M2 -v snps -i "F_MISSING<${MAXMISS} && AC>0 && AC<AN" "$G/dp.vcf.gz" -Oz -o "$G/hq.vcf.gz"
+  bcftools index -f "$G/hq.vcf.gz"
+  local NHQ; NHQ=$(bcftools view -H "$G/hq.vcf.gz" | wc -l)
+  log "high-quality sites: $NHQ"
+  [ "$NHQ" -gt 200 ] || die "too few high-quality sites ($NHQ); depth may be insufficient or the panel unsuitable"
+  bcftools query -l "$G/hq.vcf.gz" | sed 's|.*/||; s|\.[^.]*\.bam$||; s|\.bam$||' > "$G/names.txt"
+  bcftools reheader -s "$G/names.txt" "$G/hq.vcf.gz" -o "$G/final.vcf.gz"; bcftools index -f "$G/final.vcf.gz"
+  bcftools stats -s - "$G/final.vcf.gz" | grep '^PSC' > "$G/per_sample_stats.txt" || true
+  bcftools gtcheck --use GT "$G/final.vcf.gz" > "$G/gtcheck.txt"
+  [ -s "$G/gtcheck.txt" ] || die "gtcheck output is empty"
+  log "done: $G/final.vcf.gz ($NHQ sites x $(wc -l < "$G/names.txt") samples), gtcheck -> $G/gtcheck.txt"
+}
+
+case "${1:-}" in
+  panel) shift; need bcftools; need bgzip; need tabix; cmd_panel "$@";;
+  geno)  shift; need bcftools; cmd_geno "$@";;
+  check) shift; need python3; python3 "$(dirname "$0")/rnafp_check.py" "$@";;
+  version|--version) echo "rnafp $VERSION";;
+  *) usage; exit 1;;
+esac

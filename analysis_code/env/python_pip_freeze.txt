@@ -1,0 +1,93 @@
+anaconda-anon-usage @ file:///<anaconda-build>/croot/anaconda-anon-usage_1774907925443/work
+anaconda-auth @ file:///<anaconda-build>/croot/anaconda-cloud-auth-split_1776812130933/work
+anaconda-cli-base @ file:///<anaconda-build>/croot/anaconda-cli-base_1775469250358/work
+annotated-types @ file:///<anaconda-build>/conda-bld/annotated-types_1761744928471/work
+anyio @ file:///<anaconda-build>/croot/anyio_1773134428538/work
+archspec @ file:///<anaconda-build>/conda-bld/archspec_1758124989039/work
+beautifulsoup4==4.15.0
+boltons @ file:///croot/boltons_1751383775419/work
+brotlicffi @ file:///<anaconda-build>/conda-bld/brotlicffi_1764961326114/work
+cairocffi==1.7.1
+CairoSVG==2.9.0
+certifi @ file:///<anaconda-build>/croot/certifi_1776971111806/work/certifi
+cffi @ file:///croot/cffi_1736182485317/work
+charset-normalizer @ file:///<anaconda-build>/conda-bld/charset-normalizer_1761744828711/work
+click @ file:///<anaconda-build>/conda-bld/click_1764332256338/work
+conda @ file:///<anaconda-build>/croot/conda_1775852100438/work/conda-src
+conda-anaconda-telemetry @ file:///croot/conda-anaconda-telemetry_1755883788794/work
+conda-anaconda-tos @ file:///croot/conda-anaconda-tos_1755123313635/work
+conda-content-trust @ file:///<anaconda-build>/croot/conda-content-trust_1775266795331/work
+conda-libmamba-solver @ file:///<anaconda-build>/croot/conda-libmamba-solver_1776806057595/work/src
+conda-package-handling @ file:///<anaconda-build>/conda-bld/conda-package-handling_1762366405159/work
+conda_package_streaming @ file:///<anaconda-build>/conda-bld/conda-package-streaming_1762361633858/work
+cryptography @ file:///<anaconda-build>/conda-bld/cryptography-split_1760092601830/work
+cssselect2==0.9.0
+defusedxml==0.7.1
+distro @ file:///work/perseverance-python-buildout/croot/distro_1728396110052/work
+et_xmlfile==2.0.0
+frozendict @ file:///<anaconda-build>/conda-bld/frozendict_1761750665451/work
+h11 @ file:///<anaconda-build>/conda-bld/h11_1761931259172/work
+httpcore @ file:///croot/httpcore_1748526048470/work
+httpx @ file:///<anaconda-build>/conda-bld/httpx_1760447344657/work
+idna @ file:///<anaconda-build>/conda-bld/idna_1761911981595/work
+jaraco.classes @ file:///croot/jaraco.classes_1755516327832/work
+jaraco.context @ file:///<anaconda-build>/croot/jaraco.context_1769477842447/work
+jaraco.functools @ file:///<anaconda-build>/croot/jaraco.functools_1768389366336/work
+jeepney @ file:///tmp/build/80754af9/jeepney_1627537048313/work
+jsonpatch @ file:///work/perseverance-python-buildout/croot/jsonpatch_1728399595941/work
+jsonpointer @ file:///<anaconda-build>/croot/jsonpointer_1774432880631/work
+keyring @ file:///<anaconda-build>/conda-bld/keyring_1763637184857/work
+libmambapy @ file:///<anaconda-build>/croot/mamba-split_1776700366233/work/libmambapy
+lxml==6.1.2
+markdown-it-py @ file:///<anaconda-build>/croot/markdown-it-py_1767001650253/work
+mdurl @ file:///<anaconda-build>/conda-bld/mdurl_1758552176751/work
+menuinst @ file:///<anaconda-build>/conda-bld/menuinst_1765382366331/work
+more-itertools @ file:///<anaconda-build>/croot/more-itertools_1775819395840/work
+msgpack @ file:///croot/msgpack-python_1750958623279/work
+numpy==2.5.0
+openpyxl==3.1.5
+packaging==26.0
+pillow==12.3.0
+pkce @ file:///work/perseverance-python-buildout/croot/pkce_1728388093137/work
+platformdirs @ file:///<anaconda-build>/croot/platformdirs_1773652963129/work
+pluggy @ file:///<anaconda-build>/croot/pluggy_1776972917169/work
+pycosat @ file:///croot/pycosat_1736868416091/work
+pycparser @ file:///<anaconda-build>/croot/pycparser_1774959744365/work
+pydantic @ file:///<anaconda-build>/croot/pydantic_1776761799833/work
+pydantic-settings @ file:///<anaconda-build>/conda-bld/pydantic-settings_1764165165402/work
+pydantic_core @ file:///<anaconda-build>/croot/pydantic-core_1776695032910/work
+Pygments @ file:///<anaconda-build>/croot/pygments_1775127017410/work
+PyJWT @ file:///<anaconda-build>/croot/pyjwt_1773773790894/work
+pyparsing==3.3.2
+PySocks @ file:///<anaconda-build>/conda-bld/pysocks_1761753009495/work
+python-docx==1.2.0
+python-dotenv @ file:///<anaconda-build>/croot/python-dotenv_1768559688221/work
+python-pptx==1.0.2
+readchar @ file:///<anaconda-build>/conda-bld/readchar_1760613437376/work
+requests @ file:///<anaconda-build>/croot/requests_1775066075144/work
+rich @ file:///<anaconda-build>/conda-bld/rich_1760375632000/work
+ruamel.yaml @ file:///<anaconda-build>/conda-bld/ruamel.yaml_1762535972567/work
+ruamel.yaml.clib @ file:///<anaconda-build>/conda-bld/ruamel.yaml.clib_1762530278005/work
+scipy==1.18.1
+SecretStorage @ file:///<anaconda-build>/croot/secretstorage_1775127010526/work
+semver @ file:///<anaconda-build>/conda-bld/semver_1761903196627/work
+setuptools==82.0.1
+shellingham @ file:///<anaconda-build>/conda-bld/shellingham_1761912204430/work
+six==1.17.0
+soupsieve==2.8.4
+tinycss2==1.5.1
+tomli @ file:///<anaconda-build>/croot/tomli_1768296482268/work
+tomlkit @ file:///<anaconda-build>/conda-bld/tomlkit_1762896676945/work
+tqdm @ file:///<anaconda-build>/croot/tqdm_1771398701478/work
+truststore @ file:///<anaconda-build>/conda-bld/truststore_1762520903993/work
+typer==0.20.0
+typer-slim==0.20.0
+typing-inspection @ file:///<anaconda-build>/conda-bld/typing-inspection_1760614166875/work
+typing_extensions==4.16.0
+urllib3 @ file:///<anaconda-build>/croot/urllib3_1767810267320/work
+webencodings==0.5.1
+wheel==0.46.3
+xlrd==2.0.2
+xlsxwriter==3.2.9
+yt-dlp==2026.7.4
+zstandard @ file:///<anaconda-build>/croot/zstandard_1776960539790/work

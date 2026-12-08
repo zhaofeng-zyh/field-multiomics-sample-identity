@@ -1,0 +1,17 @@
+# GA 取数：源自随包 fig4 的同一份计算（从 raw counts 重算），只负责把对象导出
+HERE <- dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)))
+OUTD <- Sys.getenv("GA_DATA", file.path(Sys.getenv("DATA_DIR", "."), "project/_analysis/47_graphical_abstract_20260905/data"))
+dir.create(OUTD, showWarnings = FALSE, recursive = TRUE)
+# fig4 脚本第 16 行按命令行 --file 重算 HERE（会指向本目录），故读入源码、仅替换该行为包内 figs/ 目录再执行
+FIGDIR <- normalizePath(file.path(HERE, "..", "figs"))
+src <- readLines(file.path(FIGDIR, "fig4_before_after_correction.R"), encoding = "UTF-8")
+hit <- grepl("^HERE <- dirname\\(sub\\(\"\\^--file=\"", src)
+stopifnot("fig4 的 HERE 定义行应恰好 1 行" = sum(hit) == 1)
+src[hit] <- sprintf("HERE <- \"%s\"", FIGDIR)
+eval(parse(text = src, encoding = "UTF-8"), envir = globalenv())
+stopifnot("fig4 未产出 hits" = exists("hits"), "fig4 未产出 dC" = exists("dC"))
+stopifnot("dC 行数异常" = nrow(dC) > 10000)
+hits$set <- gsub("[\r\n]+", " ", hits$set); hits$version <- gsub("[\r\n]+", " ", hits$version)
+write.table(hits, file.path(OUTD, "ga_fig4_hits.tsv"), sep = "\t", row.names = FALSE, quote = FALSE)
+write.table(dC,   file.path(OUTD, "ga_fig4_logfc.tsv"), sep = "\t", row.names = FALSE, quote = FALSE)
+cat(sprintf("[GA-extract] hits=%d行 logFC=%d行\n", nrow(hits), nrow(dC)))

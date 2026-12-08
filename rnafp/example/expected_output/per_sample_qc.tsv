@@ -1,0 +1,13 @@
+sample	claimed_unit	cluster	unit_main_cluster	call_rate	max_shared_sites	best_match	best_unit	best_conc	second_match	second_conc	margin	verdict
+unit1_r1	unit1	1	1	0.990	3000	unit1_r3	unit2	0.9843	unit1_r2	0.9840	0.0003	OK
+unit1_r2	unit1	1	1	0.990	3000	unit1_r1	unit1	0.9840	unit1_r3	0.9823	0.0017	OK
+unit1_r3	unit2	1	2	0.990	3000	unit1_r1	unit1	0.9843	unit1_r2	0.9823	0.0020	SWAP
+unit2_r1	unit2	2	2	0.990	3000	unit2_r3	unit1	0.9830	unit2_r2	0.9823	0.0007	OK
+unit2_r2	unit2	2	2	0.990	3000	unit2_r3	unit1	0.9840	unit2_r1	0.9823	0.0017	OK
+unit2_r3	unit1	2	1	0.990	3000	unit2_r2	unit2	0.9840	unit2_r1	0.9830	0.0010	SWAP
+unit3_r1	unit3	3	3	0.990	3000	unit3_r3	unit3	0.9790	unit3_r2	0.9783	0.0007	OK
+unit3_r2	unit3	3	3	0.990	3000	unit3_r3	unit3	0.9817	unit3_r1	0.9783	0.0033	OK
+unit3_r3	unit3	3	3	0.990	3000	unit3_r2	unit3	0.9817	unit3_r1	0.9790	0.0027	OK
+unit4_r1	unit4	4	4	0.990	3000	unit4_r3	unit4	0.9833	unit4_r2	0.9807	0.0027	OK
+unit4_r2	unit4	4	4	0.990	3000	unit4_r1	unit4	0.9807	unit4_r3	0.9770	0.0037	OK
+unit4_r3	unit4	4	4	0.990	3000	unit4_r1	unit4	0.9833	unit4_r2	0.9770	0.0063	OK

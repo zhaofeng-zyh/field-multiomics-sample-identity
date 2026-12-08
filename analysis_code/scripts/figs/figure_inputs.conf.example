@@ -1,0 +1,19 @@
+# figure_inputs.conf —— 把本文件复制为同目录的 figure_inputs.conf 并改成你的路径。
+# 字段含义、格式、单位与取值约束见 INPUT_CONTRACT.md 第二节。
+# 优先级：逐项环境变量 > 本文件 > TEA_INPUT_ROOT + 规范文件名 > 包内合成算例。
+# 以 # 开头的行与空行被忽略；等号两侧空白会被去掉。
+
+# 方式一：给一个输入根目录，目录内用 INPUT_CONTRACT.md 的规范文件名
+# input_root = /PATH/TO/your/figure_inputs
+
+# 方式二：逐项指定（覆盖 input_root）
+# frozen  = /PATH/TO/frozen_map.csv
+# gtcheck = /PATH/TO/gtcheck.txt
+# fpqc    = /PATH/TO/per_sample_QC.csv
+# align   = /PATH/TO/align_summary.tsv
+# counts  = /PATH/TO/counts_all_leaf_and_root.txt
+# bridge  = /PATH/TO/vendor_id_bridge.csv
+# pa      = /PATH/TO/pa_result.json
+
+# 输出目录（可选，默认 <code>/figs_out）
+# out = /PATH/TO/figs_out

@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the manuscript (submitted to GigaScience)."
+type: software
+title: "field-multiomics-sample-identity: code for 'Genotype fingerprints from tea transcriptomes reveal library-to-tree conflicts and their effects on exploratory expression results'"
+authors:
+  - family-names: Zhao
+    given-names: Juan
+  - family-names: Zhao
+    given-names: Fang
+  - family-names: Li
+    given-names: Yonghong
+  - family-names: Zhao
+    given-names: Wei
+  - family-names: Yang
+    given-names: Liye
+  - family-names: Zhao
+    given-names: Feng
+    email: zhaofeng@mail.kiz.ac.cn
+version: 1.0.0
+license: MIT
+date-released: "2026-12-08"
+preferred-citation:
+  type: article
+  title: "Genotype fingerprints from tea transcriptomes reveal library-to-tree conflicts and their effects on exploratory expression results"
+  authors:
+    - family-names: Zhao
+      given-names: Juan
+    - family-names: Zhao
+      given-names: Fang
+    - family-names: Li
+      given-names: Yonghong
+    - family-names: Zhao
+      given-names: Wei
+    - family-names: Yang
+      given-names: Liye
+    - family-names: Zhao
+      given-names: Feng
+  notes: "Manuscript submitted to GigaScience."

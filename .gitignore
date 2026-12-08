@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
+rnafp/example/demo_synth/
+analysis_code/figs_out_SYNTHETIC/
+analysis_code/scripts/figs/figure_inputs.conf

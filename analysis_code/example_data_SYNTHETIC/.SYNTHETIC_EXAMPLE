@@ -1,0 +1,5 @@
+SYNTHETIC EXAMPLE DATA - NOT REAL MEASUREMENTS - DO NOT USE FOR ANY SCIENTIFIC CLAIM
+本目录下所有文件均为【合成算例】，由 scripts/figs/make_synthetic_example.R 以固定种子 20260902 生成。
+它们不是实测数据，任何由其得到的图与数字都不得用于科学结论。
+_fig_common.R 检测到本标记文件即进入合成模式，会在 stdout 打印醒目提示，
+并把输出写到 figs_out_SYNTHETIC/。真实数据的获取方式见 scripts/figs/INPUT_CONTRACT.md 第四节。

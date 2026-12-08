@@ -1,0 +1,26 @@
+{
+  "_SYNTHETIC": true,
+  "_note": "Synthetic stand-in for the frozen pre-registration result file. verdict_counts are recomputed from the synthetic gtcheck. The exhaustive within-garden permutation p is NOT precomputed here, so Fig3's cross-check line will print NA for the frozen p by design.",
+  "prereg_version": "SYNTHETIC",
+  "label": "SYNTHETIC EXAMPLE DATA - NOT REAL MEASUREMENTS - DO NOT USE FOR ANY SCIENTIFIC CLAIM",
+  "verdict_counts": {
+    "CONSISTENT": 15,
+    "INCONSISTENT": 8,
+    "UNDECIDED": 7,
+    "FAIL": 0
+  },
+  "within_garden_exact_permutation": [
+    {
+      "garden": "邦崴",
+      "n_partitions": 1401400,
+      "exhaustive": true,
+      "p": null
+    },
+    {
+      "garden": "困鹿山",
+      "n_partitions": 1401400,
+      "exhaustive": true,
+      "p": null
+    }
+  ]
+}
