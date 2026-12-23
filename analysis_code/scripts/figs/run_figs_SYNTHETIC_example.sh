@@ -22,7 +22,7 @@ for f in fig1_discovery_and_qc_blindspot fig2_fingerprint_heatmap fig3_sameplant
   Rscript "$HERE/$f.R"; rc=$?
   echo "    rc=$rc"; [ "$rc" -eq 0 ] || rc_all=1
 done
-# 输出目录：默认 <code>/figs_out_SYNTHETIC；可用 TEA_FIG_OUT 改到包外（避免把合成图留在投稿包里）
+# 输出目录：默认 <code>/figs_out_SYNTHETIC；可用 TEA_FIG_OUT 改到包外（避免把合成图留在发布包里）
 OUT="${TEA_FIG_OUT:-$(cd "$HERE/../.." && pwd)/figs_out_SYNTHETIC}"
 echo "=== 产物（预期 4 图 x 2 格式 = 8 个文件）==="
 ls -l "$OUT" 2>/dev/null
