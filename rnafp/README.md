@@ -1,6 +1,6 @@
 # rnafp — verify sample identity in field multi-omics from the genotype fingerprint carried by RNA-seq
 
-*Release copy (v0.1.1) accompanying "Genotype fingerprints from tea transcriptomes reveal library-to-tree conflicts and their effects on exploratory expression results". Code comments, messages and reports are in English; the decision logic is identical to the authors' working version (see `EQUIVALENCE.md`).*
+*Release copy (v0.1.1) accompanying "A validated procedure for verifying library-to-plant identity in field transcriptomes from existing RNA-seq reads". Code comments, messages and reports are in English; the decision logic is identical to the authors' working version (see `EQUIVALENCE.md`).*
 
 ## The problem it addresses
 
@@ -104,8 +104,8 @@ Expected: the two planted samples are called `SWAP` and the other 10 `OK` (no ca
 
 ## Citation
 
-If the tool helps your work, please cite (manuscript submitted to GigaScience):
+If the tool helps your work, please cite:
 
-> Zhao J., Zhao F., Li Y., Zhao W., Yang L., Zhao F. Genotype fingerprints from tea transcriptomes reveal library-to-tree conflicts and their effects on exploratory expression results. Manuscript submitted to GigaScience.
+> Zhao J., Zhao F., Li Y., Zhao W., Yang L., Zhao F. A validated procedure for verifying library-to-plant identity in field transcriptomes from existing RNA-seq reads.
 
 Licence: MIT

@@ -1,4 +1,4 @@
-# Equivalence of this submission copy with the authors' working version
+# Equivalence of this release copy with the authors' working version
 
 ## 0.1.1 (2026-09-23)
 

@@ -18,7 +18,7 @@ genotyped sample absent from the metadata, or an empty claimed unit silently pro
 On valid input the verdicts are unchanged: the synthetic demo gives byte-identical `per_sample_qc.tsv` and
 `conflicts.tsv` under 0.1.0 and 0.1.1.
 
-## 0.1.0 — 2026-07-25 (submission copy prepared 2026-09-23)
+## 0.1.0 — 2026-07-25 (release copy prepared 2026-09-23)
 
 First release.
 
@@ -34,4 +34,4 @@ First release.
 - Known boundary: only genetically distinct individuals can be separated (within a clonal garden the individual plant
   cannot be identified); in the study data 112 of 164 decidable samples (68%) have a best-versus-second margin below 0.01,
   so calls are cluster-level rather than unique nearest-neighbour assignments.
-- Submission copy: comments, messages and `report.md` translated to English; decision logic unchanged (see `EQUIVALENCE.md`).
+- Release copy: comments, messages and `report.md` translated to English; decision logic unchanged (see `EQUIVALENCE.md`).
