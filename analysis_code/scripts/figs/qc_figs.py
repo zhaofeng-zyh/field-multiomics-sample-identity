@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GigaScience 图件质检：页面 170 mm 宽、<=225 mm 高；全部文字 >=7 pt（PDF 内字号，即最终尺寸）；
+"""图件质检：页面 170 mm 宽、<=225 mm 高；全部文字 >=7 pt（PDF 内字号，即最终尺寸）；
 文字框两两重叠（交叠面积 > 较小框 15%）计数；字体全部嵌入；文件 <10 MB。输出 qc/qc_report.tsv，并出 150 dpi 预览 PNG。
 用法: qc_figs.py <pdf...>  退出码 0 = 全部通过"""
 import sys, os, fitz

@@ -149,7 +149,7 @@ hm_b <- Heatmap(
 draw_fig <- function() {
   grid.newpage()
   pushViewport(viewport(layout = grid.layout(2, 1,
-    heights = unit(c(1, 1.08), c("null", "null")))))   # 2026-12-08 GigaScience: 7 pt 行名需更高的 b 块；图内说明已全部写在图注
+    heights = unit(c(1, 1.08), c("null", "null")))))   # 2026-12-08: 7 pt 行名需更高的 b 块；图内说明已全部写在图注
   # ---- a ----
   pushViewport(viewport(layout.pos.row = 1))
   grid.text("A   Pairwise genotype discordance among the 90 leaf RNA libraries",

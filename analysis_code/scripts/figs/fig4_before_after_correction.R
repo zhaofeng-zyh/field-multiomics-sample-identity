@@ -109,7 +109,7 @@ pA <- ggplot() +
            colour = COL_HL, linewidth = 0.7) +
   geom_segment(data = tre, aes(x = x, y = 1.76, xend = 4.08, yend = 1.26),
                colour = "grey65", linewidth = 0.4) +
-  # 2026-12-08 GigaScience 7 pt：圆点装不下 7 pt 文库名，改为与"field tree"同式的圆角外观矩形
+  # 2026-12-08 7 pt：圆点装不下 7 pt 文库名，改为与"field tree"同式的圆角外观矩形
   geom_tile(data = lib, aes(x, y), width = 0.74, height = 0.30, fill = "#DCE6EF",
             colour = "grey45", linewidth = 0.25) +
   geom_tile(data = subset(lib, lab == "BL3"), aes(x, y), width = 0.74, height = 0.30,

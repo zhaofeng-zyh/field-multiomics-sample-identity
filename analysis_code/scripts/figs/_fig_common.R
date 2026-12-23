@@ -25,7 +25,7 @@ suppressMessages({library(ggplot2)})
 FONT <- "Arial"
 local({ fm <- system2("fc-match", "Arial", stdout = TRUE)
   if (!any(grepl("Arial", fm, fixed = TRUE))) stop("fontconfig 未解析到真 Arial: ", fm) })
-NC_MAX_W_MM <- 170; NC_MAX_H_MM <- 225   # 2026-12-08 GigaScience: 整栏 170 mm、高 <=225 mm、文字 >=7 pt
+NC_MAX_W_MM <- 170; NC_MAX_H_MM <- 225   # 2026-12-08: 整栏 170 mm、高 <=225 mm、文字 >=7 pt
 TXT <- 7 / ggplot2::.pt   # geom_text/annotate 的 7 pt（mm 单位）
 
 ## ---- 本文件所在目录 (被 source 时 HERE 已由调用脚本定义; 否则自解析) ----
@@ -242,8 +242,8 @@ nsite_matrix <- function(gt, ids) {
 save_fig <- function(plot, stem, width, height) {
   pdf_f <- file.path(OUT, paste0(stem, ".pdf"))
   png_f <- file.path(OUT, paste0(stem, ".png"))
-  stopifnot("宽度超 GigaScience 整栏 170 mm" = width * 25.4 <= NC_MAX_W_MM + 1e-6,
-            "高度超 GigaScience 上限 225 mm" = height * 25.4 <= NC_MAX_H_MM + 1e-6)
+  stopifnot("宽度超整栏 170 mm" = width * 25.4 <= NC_MAX_W_MM + 1e-6,
+            "高度超上限 225 mm" = height * 25.4 <= NC_MAX_H_MM + 1e-6)
   ggplot2::ggsave(pdf_f, plot, width = width, height = height, device = cairo_pdf, family = FONT)
   ggplot2::ggsave(png_f, plot, width = width, height = height, dpi = 600, device = function(filename, width, height, ...) grDevices::png(filename, width = width, height = height, units = "in", res = 600, type = "cairo", family = FONT))
   cat(sprintf("[saved] %s  %.0f KB\n", pdf_f, file.size(pdf_f) / 1024))
