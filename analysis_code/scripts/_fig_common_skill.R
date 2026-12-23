@@ -13,7 +13,7 @@ PAL_SEQ  <- "cividis"                                       # 连续型，禁 je
 PAL_DIV  <- "RdBu"                                          # §26.3 发散最优
 
 ## §16/§23 Nature 规格（mm）
-W1 <- 85; W15 <- 136; W2 <- 170; HMAX <- 225   # 2026-12-08 GigaScience 规格
+W1 <- 85; W15 <- 136; W2 <- 170; HMAX <- 225   # 2026-12-08 版面规格
 TXT <- 7 / ggplot2::.pt                # 宽/建议高上限
 mm <- function(x) x/25.4
 
