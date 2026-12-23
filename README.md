@@ -1,6 +1,6 @@
 # field-multiomics-sample-identity
 
-Code for the manuscript **"Genotype fingerprints from tea transcriptomes reveal library-to-tree conflicts and their effects on exploratory expression results"** (manuscript submitted to *GigaScience*).
+Code for the manuscript **"A validated procedure for verifying library-to-plant identity in field transcriptomes from existing RNA-seq reads"**.
 
 The repository contains two parts:
 
@@ -60,4 +60,4 @@ Sequencing data and processed data of this study: CNSA **CNP0007360**; GSA **CRA
 
 ## Licence and citation
 
-MIT licence (see `LICENSE`; `rnafp/` carries its own MIT licence). Please cite the manuscript (submitted to *GigaScience*); citation metadata are in `CITATION.cff`.
+MIT licence (see `LICENSE`; `rnafp/` carries its own MIT licence). Please cite the manuscript; citation metadata are in `CITATION.cff`.
